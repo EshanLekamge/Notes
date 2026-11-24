@@ -1,0 +1,130 @@
+version: '3.8'
+
+networks:
+  streaming-net:
+    driver: bridge
+
+volumes:
+  kafka1-data:
+  kafka2-data:
+  kafka3-data:
+  clickhouse-data:
+  prometheus-data:
+  grafana-data:
+
+services:
+  # --- KAFKA CLUSTER (KRaft Mode) ---
+  kafka1:
+    image: apache/kafka:latest
+    container_name: kafka1
+    networks:
+      - streaming-net
+    ports:
+      - "9092:9092"
+    environment:
+      - KAFKA_NODE_ID=1
+      - KAFKA_PROCESS_ROLES=controller,broker
+      - KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka1:9093,2@kafka2:9093,3@kafka3:9093
+      - KAFKA_LISTENERS=PLAINTEXT://0.0.0.0:19092,PLAINTEXT_HOST://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://kafka1:19092,PLAINTEXT_HOST://localhost:9092
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      - KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT
+      - CLUSTER_ID=4L62ZDd3T8299K_9A5432w
+    volumes:
+      - kafka1-data:/var/lib/kafka/data
+    restart: unless-stopped
+
+  kafka2:
+    image: apache/kafka:latest
+    container_name: kafka2
+    networks:
+      - streaming-net
+    ports:
+      - "9093:9092"
+    environment:
+      - KAFKA_NODE_ID=2
+      - KAFKA_PROCESS_ROLES=controller,broker
+      - KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka1:9093,2@kafka2:9093,3@kafka3:9093
+      - KAFKA_LISTENERS=PLAINTEXT://0.0.0.0:19092,PLAINTEXT_HOST://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://kafka2:19092,PLAINTEXT_HOST://localhost:9093
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      - KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT
+      - CLUSTER_ID=4L62ZDd3T8299K_9A5432w
+    volumes:
+      - kafka2-data:/var/lib/kafka/data
+    restart: unless-stopped
+
+  kafka3:
+    image: apache/kafka:latest
+    container_name: kafka3
+    networks:
+      - streaming-net
+    ports:
+      - "9094:9092"
+    environment:
+      - KAFKA_NODE_ID=3
+      - KAFKA_PROCESS_ROLES=controller,broker
+      - KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka1:9093,2@kafka2:9093,3@kafka3:9093
+      - KAFKA_LISTENERS=PLAINTEXT://0.0.0.0:19092,PLAINTEXT_HOST://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://kafka3:19092,PLAINTEXT_HOST://localhost:9094
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      - KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT
+      - CLUSTER_ID=4L62ZDd3T8299K_9A5432w
+    volumes:
+      - kafka3-data:/var/lib/kafka/data
+    restart: unless-stopped
+
+  # Topic Initialization
+  kafka-init:
+    container_name: kafka-init
+    image: apache/kafka:latest
+    networks:
+      - streaming-net
+    depends_on:
+      - kafka1
+      - kafka2
+      - kafka3
+    entrypoint: ["/bin/sh", "-c"]
+    command: >-
+      /bin/sh -c 'echo "Waiting for KRaft quorum and broker readiness..."; until /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:19092 --list > /dev/null 2>&1; do echo "Kafka KRaft controller not ready yet... retrying in 3s"; sleep 3; done; echo "Kafka is operational! Creating topic taxi-trips-stream..."; /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:19092 --create --if-not-exists --topic taxi-trips-stream --partitions 6 --replication-factor 3 --config min.insync.replicas=2; echo "Topic creation completed successfully!"'
+
+  # --- STORAGE / OLAP ENGINE ---
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse
+    networks:
+      - streaming-net
+    ports:
+      - "8123:8123" # HTTP Interface
+      - "9000:9000" # Native Interface
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: "clickhouse123"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+
+  # --- OBSERVABILITY ---
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    networks:
+      - streaming-net
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    networks:
+      - streaming-net
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana

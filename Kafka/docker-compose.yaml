@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  broker:
+    image: apache/kafka:latest
+    container_name: broker
+    environment:
+      KAFKA_KRAFT_MODE: 'true' # Kafka built in metadata manager, replace zookeeper
+
+      CLUSTER_ID: '1L69nGhU-eAKfL--X25wo' # Cluster ID, Shared by all broker nodes in the cluster
+
+      KAFKA_NODE_ID: 1 # Unique ID assigned to kafka broker/controller in KRaft
+
+      KAFKA_PROCESS_ROLES: broker,controller # This node acts as both broker and controller
+
+      # We can have defined multiple controllers but one acive controller at a time
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093 # Which brokers are controllers can vote on cluster decisions
+
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1 # Kafka metadata has only one replication - no backup
+      # If Kafka crash all metadata is lost
+      # If not explicitly defines default replicas are 3, default value works well with cluster of 3 nodes.
+
+      KAFKA_LISTENERS: PLAINTEXT://localhost:9092,CONTROLLER://localhost:9093
+      # Kafka open two ports -> PLAINTEXT - protocol producers and consumers connect to kafka (brokers)
+      # PLAINTEXT protocol is not encrypted, no authentication 
+      # -> CONTROLLER - Listner for broker communication with each other
+
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      # Kafka explicitly mentions the port to communicate for clients
+
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # Kafka explicitly mentions the port to communicate for controllers
+
+
+
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      
+      
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+
+    volumes:
+      - kafka_kraft:/var/lib/kafka/data
+  
+  volumes:
+    kafka_kraft:
