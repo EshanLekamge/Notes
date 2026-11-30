@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="560" fill="#ffffff" rx="16"/>
+  <text x="550" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#1e293b">Context Rot vs. Smart Context Management</text>
+  <text x="550" y="76" text-anchor="middle" font-size="15" fill="#64748b">Why stuffing too much clutter into one chat makes AI agents dumber — and how to fix it</text>
+
+  <!-- Left Panel: Context Rot Problem -->
+  <rect x="40" y="105" width="490" height="415" rx="16" fill="#fff5f5" stroke="#ef4444" stroke-width="2"/>
+  <text x="285" y="142" text-anchor="middle" font-size="20" font-weight="700" fill="#b91c1c">❌ The Problem: Context Rot</text>
+
+  <!-- Chart Axes -->
+  <line x1="100" y1="360" x2="480" y2="360" stroke="#334155" stroke-width="2.5"/>
+  <line x1="100" y1="175" x2="100" y2="360" stroke="#334155" stroke-width="2.5"/>
+  <text x="88" y="190" text-anchor="end" font-size="13" font-weight="600" fill="#334155">100%</text>
+  <text x="88" y="358" text-anchor="end" font-size="13" font-weight="600" fill="#334155">Low</text>
+  <text x="72" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="#334155" transform="rotate(-90 72 275)">Answer Quality</text>
+  <text x="290" y="388" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Tokens Used in Context Window →</text>
+
+  <!-- Falling Quality Curve -->
+  <path d="M 105 190 Q 250 198, 330 250 T 465 342" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="135" cy="193" r="6" fill="#16a34a"/>
+  <text x="148" y="185" font-size="12" font-weight="700" fill="#15803d">Sharp &amp; Focused</text>
+  <circle cx="445" cy="333" r="6" fill="#dc2626"/>
+  <text x="360" y="318" font-size="12" font-weight="700" fill="#b91c1c">Confused &amp; Forgetful!</text>
+
+  <!-- Clutter Tags -->
+  <rect x="70" y="415" width="430" height="82" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="285" y="440" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">What causes Context Rot?</text>
+  <text x="285" y="463" text-anchor="middle" font-size="13" fill="#475569">• Giant terminal logs &amp; raw file dumps pasted into chat</text>
+  <text x="285" y="483" text-anchor="middle" font-size="13" fill="#475569">• Old failed attempts + huge unused system instructions</text>
+
+  <!-- Right Panel: Smart Solutions -->
+  <rect x="570" y="105" width="490" height="415" rx="16" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+  <text x="815" y="142" text-anchor="middle" font-size="20" font-weight="700" fill="#15803d">✅ The Fixes: Smart Context Engineering</text>
+
+  <!-- Fix 1 -->
+  <rect x="600" y="168" width="430" height="96" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="622" y="198" font-size="16" font-weight="700" fill="#0369a1">1. Compact or Start Fresh (/compact)</text>
+  <text x="622" y="222" font-size="13.5" fill="#1e293b">Summarize finished steps and clear noisy logs before</text>
+  <text x="622" y="242" font-size="13.5" fill="#1e293b">starting the next big task so the brain stays sharp.</text>
+
+  <!-- Fix 2 -->
+  <rect x="600" y="282" width="430" height="96" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="622" y="312" font-size="16" font-weight="700" fill="#7e22ce">2. Lazy-Load Agent Skills (SKILL.md)</text>
+  <text x="622" y="336" font-size="13.5" fill="#1e293b">Only load a 1-line summary at startup. Read the full</text>
+  <text x="622" y="356" font-size="13.5" fill="#1e293b">instructions ONLY when that exact job is needed.</text>
+
+  <!-- Fix 3 -->
+  <rect x="600" y="396" width="430" height="96" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="622" y="426" font-size="16" font-weight="700" fill="#a16207">3. Delegate Noisy Work to Subagents</text>
+  <text x="622" y="450" font-size="13.5" fill="#1e293b">Send a helper subagent to read 20 files or run tests,</text>
+  <text x="622" y="470" font-size="13.5" fill="#1e293b">and return ONLY a clean 5-line summary back to you.</text>
+</svg>

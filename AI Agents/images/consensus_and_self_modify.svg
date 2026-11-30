@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="620" fill="#ffffff" rx="16"/>
+  <text x="550" y="46" text-anchor="middle" font-size="25" font-weight="700" fill="#1e293b">Advanced Course Patterns: Consensus &amp; Self-Improving Prompts</text>
+
+  <!-- Top Section: Stochastic Multi-Agent Consensus -->
+  <rect x="40" y="75" width="1020" height="270" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="68" y="108" font-size="18" font-weight="700" fill="#0f172a">1. Stochastic Multi-Agent Consensus (Run Parallel Attempts &amp; Pick the Winner)</text>
+
+  <!-- Goal Box -->
+  <rect x="68" y="175" width="160" height="80" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="148" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">Hard Goal</text>
+  <text x="148" y="232" text-anchor="middle" font-size="12.5" fill="#334155">Same prompt sent</text>
+
+  <!-- Arrows from Goal to 3 Agents -->
+  <path d="M 228 200 L 315 152" stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 228 215 L 315 215" stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 228 230 L 315 278" stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 3 Parallel Agents -->
+  <rect x="320" y="122" width="220" height="54" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="430" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">Agent 1 (Claude / Attempt A)</text>
+  <text x="430" y="165" text-anchor="middle" font-size="12" fill="#475569">Independent solution path</text>
+
+  <rect x="320" y="188" width="220" height="54" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="430" y="213" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">Agent 2 (Gemini / Attempt B)</text>
+  <text x="430" y="231" text-anchor="middle" font-size="12" fill="#475569">Independent solution path</text>
+
+  <rect x="320" y="254" width="220" height="54" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="430" y="279" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">Agent 3 (OpenAI / Attempt C)</text>
+  <text x="430" y="297" text-anchor="middle" font-size="12" fill="#475569">Independent solution path</text>
+
+  <!-- Arrows to Judge -->
+  <path d="M 540 149 L 625 200" stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 540 215 L 625 215" stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 540 281 L 625 230" stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Consensus Judge -->
+  <rect x="630" y="165" width="195" height="100" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="727" y="198" text-anchor="middle" font-size="15" font-weight="700" fill="#854d0e">⚖️ Consensus Judge</text>
+  <text x="727" y="220" text-anchor="middle" font-size="12.5" fill="#334155">Compares all 3,</text>
+  <text x="727" y="238" text-anchor="middle" font-size="12.5" fill="#334155">votes or merges best</text>
+
+  <path d="M 825 215 L 870 215" stroke="#16a34a" stroke-width="2.5" fill="none" marker-end="url(#arrow-green)"/>
+
+  <!-- Output -->
+  <rect x="875" y="175" width="160" height="80" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="955" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">✅ Reliable</text>
+  <text x="955" y="232" text-anchor="middle" font-size="13" fill="#166534">Final Answer</text>
+
+  <!-- Bottom Section: Self-Modifying System Prompts -->
+  <rect x="40" y="368" width="1020" height="218" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="68" y="402" font-size="18" font-weight="700" fill="#0f172a">2. Self-Modifying System Prompts (Your Agent Improves Its Own Handbook)</text>
+
+  <rect x="68" y="432" width="210" height="90" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+  <text x="173" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">1. Agent Makes Mistake</text>
+  <text x="173" y="492" text-anchor="middle" font-size="12.5" fill="#475569">e.g. used wrong library or style</text>
+
+  <path d="M 278 477 L 325 477" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="330" y="432" width="210" height="90" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="435" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#1e40af">2. You Correct It</text>
+  <text x="435" y="492" text-anchor="middle" font-size="12.5" fill="#475569">"Never do X, always do Y"</text>
+
+  <path d="M 540 477 L 587 477" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="592" y="432" width="225" height="90" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="704" y="464" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b21a8">3. Updates Own Rules</text>
+  <text x="704" y="486" text-anchor="middle" font-size="12" fill="#475569">Edits CLAUDE.md / AGENTS.md</text>
+  <text x="704" y="504" text-anchor="middle" font-size="12" fill="#475569">or GEMINI.md automatically</text>
+
+  <path d="M 817 477 L 864 477" stroke="#16a34a" stroke-width="2.5" fill="none" marker-end="url(#arrow-green)"/>
+
+  <rect x="869" y="432" width="166" height="90" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="952" y="468" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">4. Smarter Forever</text>
+  <text x="952" y="492" text-anchor="middle" font-size="12.5" fill="#166534">Avoids mistake next run</text>
+
+  <text x="550" y="562" text-anchor="middle" font-size="13.5" fill="#64748b">💡 Tip: Ask your agent "Remember this rule by updating our project instruction file" after fixing an error!</text>
+</svg>
